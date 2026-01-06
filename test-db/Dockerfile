@@ -1,0 +1,10 @@
+FROM eclipse-temurin:11-jdk-alpine
+
+WORKDIR /app
+
+# Copy the jar (supports version changes)
+COPY target/*.jar app.jar
+
+EXPOSE 8089
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
